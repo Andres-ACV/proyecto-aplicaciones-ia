@@ -42,7 +42,7 @@ A reinforcement learning project that trains a **Universal Robot (UR3e/UR5e/UR10
 Place the project folder anywhere on your system, for example:
 
 ```
-C:\Users\YourName\Documents\prueba
+C:\Users\YourName\Projects\proyecto-aplicaciones-ia
 ```
 
 ### 2. Create a virtual environment
@@ -50,9 +50,11 @@ C:\Users\YourName\Documents\prueba
 Open a terminal (PowerShell or Command Prompt), navigate to the project root, and run:
 
 ```powershell
-cd "C:\Users\YourName\Documents\prueba"
+cd "<PROJECT_ROOT>"
 python -m venv venv
 ```
+
+> Replace `<PROJECT_ROOT>` with the actual path where you cloned/downloaded the project.
 
 > **Troubleshooting:** If `python -m venv venv` fails with an `ensurepip` error, create it without pip first, then bootstrap it manually:
 > ```powershell
@@ -84,32 +86,25 @@ This installs:
 - **NumPy** — numerical computations
 - **PyTorch** — deep Q-network (DQN) implementation
 
-### 5. Configure Webots to use the virtual environment
+### 5. Configure `runtime.ini` (CRITICAL)
 
-Webots needs to know which Python executable to use so it can find the installed packages.
+> **⚠️ The simulation will NOT run if you skip this step.**
 
-#### Option A — Webots Preferences (recommended)
+You do **not** need to change the Python path in Webots Preferences. Instead, you **must** update the `runtime.ini` file so Webots uses the correct virtual environment.
 
-1. Open **Webots**
-2. Go to **Tools → Preferences**
-3. In the **Python command** field, enter the **full path** to the venv's Python executable:
-   ```
-   C:\Users\YourName\Documents\prueba\venv\Scripts\python.exe
-   ```
-4. Click **OK**
-
-> **Note:** This setting is global — it applies to all Webots projects. If you work on multiple projects with different environments, use Option B instead.
-
-#### Option B — `runtime.ini` (per-project)
-
-Edit the file `controllers/ure_controller/runtime.ini` and set the absolute path to the venv Python:
+Edit `controllers/ure_controller/runtime.ini` and set the **absolute path** to your venv's Python executable:
 
 ```ini
 [python]
-COMMAND = C:\Users\YourName\Documents\prueba\venv\Scripts\python.exe
+COMMAND = <PROJECT_ROOT>\venv\Scripts\python.exe
 ```
 
-> Replace `C:\Users\YourName\Documents\prueba` with the actual path to your project folder.
+> **Replace `<PROJECT_ROOT>`** with the actual absolute path to your project folder. For example:
+> ```
+> C:\Users\YourName\Projects\proyecto-aplicaciones-ia\venv\Scripts\python.exe
+> ```
+
+**If this path is incorrect or not updated, the controller will fail to start.**
 
 ### 6. Open the world in Webots
 
