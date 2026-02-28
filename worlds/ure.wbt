@@ -1,0 +1,575 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/ThreadMetalPlate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/manhole/protos/SquareManhole.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/tables/protos/Table.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/BrushedAluminium.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/chairs/protos/WoodenChair.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/computers/protos/Monitor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/computers/protos/Keyboard.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/computers/protos/DesktopComputer.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/computers/protos/ComputerMouse.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/telephone/protos/OfficeTelephone.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/tools/protos/Wrench.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/tools/protos/Hammer.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/tools/protos/PlatformCart.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/valves/protos/LeverValve.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Radiator.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/cabinet/protos/Cabinet.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/GlossyPaint.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/CardboardBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Wall.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Roughcast.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/solids/protos/SolidBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/GalvanizedMetal.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/CorrugatedMetal.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/fire_extinguisher/protos/FireExtinguisher.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR3e.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/robotiq/protos/Robotiq3fGripper.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR5e.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/universal_robots/protos/UR10e.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/conveyors/protos/ConveyorBelt.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/PlasticCrate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/drinks/protos/Can.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/samples/curriculum/protos/Obstacle.proto"
+
+WorldInfo {
+  info [
+    "Universal Robot UR3e, UR5e and UR10e grasping cans using Robotiq 3F grippers."
+  ]
+  title "Universal Robot"
+  basicTimeStep 8
+  physicsDisableAngularThreshold 0.1
+  contactProperties [
+    ContactProperties {
+      bounce 0.1
+    }
+    ContactProperties {
+      material1 "slope"
+      coulombFriction [
+        0.5
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.3811538103819283 -0.7729086916092189 0.5072809155352309 4.740652785827721
+  position -1.7105049023897778 5.284893731811222 13.840158459611066
+  exposure 1.7
+}
+TexturedBackground {
+  texture "factory"
+}
+Floor {
+  size 17 5
+  appearance ThreadMetalPlate {
+  }
+}
+SolidBox {
+  translation 0.69 0.25 0.975
+  rotation 0 0 1 3.1415919999999997
+  name "box(2)"
+  size 0.1 0.08 0.75
+  appearance CorrugatedMetal {
+    colorOverride 0.5 0.1 0.6
+    textureTransform TextureTransform {
+      scale 0.7 0.7
+    }
+  }
+}
+SolidBox {
+  translation 0.69 0.25 0.385
+  rotation 0 0 1 3.1415919999999997
+  name "box(3)"
+  size 0.1 0.07 0.75
+  appearance CorrugatedMetal {
+    colorOverride 0.5 0.1 0.6
+    textureTransform TextureTransform {
+      scale 0.7 0.7
+    }
+  }
+}
+SquareManhole {
+  translation 0.560459 -1.782 -0.03
+  rotation 0 0 1 -1.5707963071795863
+}
+Table {
+  translation 3.097723 2.013972 0
+  size 1.8 0.7 0.8
+  feetSize 0.05 0.05
+  trayAppearance PBRAppearance {
+    baseColor 0.926 0.912 0.698
+    roughness 0.8
+    metalness 0
+  }
+  legAppearance BrushedAluminium {
+    colorOverride 0.333 0.341 0.325
+  }
+}
+WoodenChair {
+  translation 2.921084 1.648051 0
+  rotation 0 0 1 2.0944
+}
+Pose {
+  translation 2.52024 2.10889 0.796
+  rotation 0 0 1 -1.3089953071795861
+  children [
+    Monitor {
+    }
+  ]
+}
+Keyboard {
+  translation 2.59421 1.8802 0.8
+  rotation 0 0 1 1.8326
+}
+DesktopComputer {
+  translation 2.331033 2.125086 0
+  rotation 0 0 -1 1.5708
+}
+ComputerMouse {
+  translation 2.90217 1.90622 0.81
+  rotation 0 0 -1 -1.5707953071795862
+  mass 0
+}
+Table {
+  translation -1.419911 -0.81333 0
+  rotation 0 0 1 -1.5707963071795863
+  name "table(1)"
+  size 1.8 0.7 0.8
+  feetSize 0.05 0.05
+  trayAppearance PBRAppearance {
+    baseColor 0.926 0.912 0.698
+    roughness 0.8
+    metalness 0
+  }
+  legAppearance BrushedAluminium {
+    colorOverride 0.333 0.341 0.325
+  }
+}
+OfficeTelephone {
+  translation -1.34381 -0.209288 0.8
+  rotation 0 0 1 -2.3561953071795863
+  enablePhysics FALSE
+}
+Wrench {
+  translation -1.2388600570850565 -0.5885998647079459 0.7989703472347216
+  rotation -6.759075939119846e-06 -7.486399998842898e-05 0.9999999971748481 -2.6179953189431058
+}
+Hammer {
+  translation -1.6179449335108036 -0.3823181822256536 0.8126559380084682
+  rotation -0.002448880551478449 -0.007457910086553388 0.9999691908059896 1.66930201029128
+}
+PlatformCart {
+  hidden position_0_0 6.289267946674253e-09
+  hidden position2_0_0 -5.499226307548823e-09
+  hidden position_0_1 6.290023355592118e-09
+  hidden position2_0_1 -5.069197974714108e-09
+  hidden position_0_2 -5.516165389092553e-09
+  hidden position_0_3 -5.0339557917577025e-09
+  hidden rotation_2 1 3.9503091943723423e-10 5.894235576247193e-09 1.5708
+  hidden rotation_3 1 6.104220005238419e-10 5.679599112901389e-09 1.5708
+  hidden rotation_4 1 -2.3718993172223477e-09 2.3719080297110266e-09 1.5708
+  hidden rotation_5 1 -1.7992015819515903e-09 1.799208190800161e-09 1.5708
+  translation -4.26974746064083 -0.3332867379573671 -0.0007518916359244288
+  rotation 0.00016467556885014177 1.7119104034286563e-05 0.9999999862944465 -2.9375598729618377
+}
+LeverValve {
+  hidden position_0_0 -4.0000011727370137e-07
+  hidden translation_1 0 1.500329836335015e-08 -5.381112222480056e-15
+  hidden rotation_1 -0.9999999999999999 0 0 7.509948711606399e-07
+  translation -0.73 -0.83 0.502
+  rotation 0 0 1 3.14159
+}
+Radiator {
+  translation 0.528902 2.341308 0.33
+  rotation 0 0 1 -1.5707963071795863
+  numberOfFins 16
+}
+Cabinet {
+  hidden position_6_0 2.0674867566161125e-05
+  hidden translation_7 -3.983150144303016e-05 -3.986301649883117e-09 0
+  hidden rotation_7 0 0 1 0.00020015805054818554
+  hidden position_10_0 -1.0769021103319406e-05
+  hidden translation_11 -2.227985943491879e-05 1.467312549241484e-09 0
+  hidden rotation_11 0 0 -1 0.00013171648109149554
+  translation -0.41 2.47 0
+  rotation 0 0 1 -1.5707953071795862
+  name "cabinet(1)"
+  layout [
+    "RightSidedDoor (1, 1, 1, 5, 1.5)"
+    "LeftSidedDoor (2, 1, 2, 5, 1.5)"
+  ]
+  primaryAppearance GlossyPaint {
+    baseColor 0.729 0.741 0.713
+  }
+  secondaryAppearance GlossyPaint {
+    baseColor 0.729 0.741 0.713
+  }
+}
+CardboardBox {
+  translation -1.21 2.18 0.3
+}
+CardboardBox {
+  translation -1.198389 2.100678 0.75
+  rotation 0 0 1 2.094395
+  name "cardboard box(1)"
+  size 0.4 0.6 0.3
+}
+Wall {
+  translation -2.835 2.58 0
+  rotation 0 1 0 0
+  size 9 0.2 2.4
+  appearance Roughcast {
+    textureTransform TextureTransform {
+      scale 2 1
+    }
+  }
+}
+Wall {
+  translation 4.375 2.58 0
+  name "wall(2)"
+  size 5 0.2 2.4
+  appearance Roughcast {
+    textureTransform TextureTransform {
+      scale 2 1
+    }
+  }
+}
+Wall {
+  translation 1.77 2.58 1.2
+  name "wall(3)"
+  size 0.21 0.2 1.2
+  appearance Roughcast {
+    textureTransform TextureTransform {
+      scale 0.1 0.7
+    }
+  }
+}
+Wall {
+  translation 0 -2.42 0
+  name "wall(1)"
+  size 15 0.2 2.4
+  appearance Roughcast {
+    textureTransform TextureTransform {
+      scale 2 1
+    }
+  }
+}
+Pose {
+  translation 1.77 2.67 1.05
+  rotation 1 0 0 1.5707996938995747
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.23 0.3 0.01
+      }
+    }
+  ]
+}
+SolidBox {
+  translation -0.515 0.1677 0.305
+  rotation 1 0 0 4.692820414042842e-06
+  size 0.5 0.1 0.61
+  appearance GalvanizedMetal {
+  }
+}
+SolidBox {
+  translation -0.675 0.1777 0.35
+  name "box(5)"
+  size 0.8 0.4 1.7
+  appearance GalvanizedMetal {
+  }
+}
+SolidBox {
+  translation 3.39 0.341063 0.8196
+  rotation 1 0 0 2.61799
+  name "box(6)"
+  size 0.3 0.5 0.02
+  contactMaterial "slope"
+  appearance GalvanizedMetal {
+  }
+}
+SolidBox {
+  translation 3.15 0.339556 0.837316
+  rotation -0.4472131236215756 -0.4472131236215756 0.7745972141192264 -1.823476307179586
+  name "box(7)"
+  size 0.05 0.02 0.5
+  appearance GalvanizedMetal {
+  }
+}
+SolidBox {
+  translation 3.6 0.339556 0.837316
+  rotation -0.4472131236215756 -0.4472131236215756 0.7745972141192264 -1.823476307179586
+  name "box(8)"
+  size 0.05 0.02 0.5
+  appearance GalvanizedMetal {
+  }
+}
+SolidBox {
+  translation 1.7 1.22007 -2.25757
+  rotation 0.6947470600351803 0.6947460600350939 -0.1861570160863869 2.773492
+  name "box(9)"
+  size 0.05 0.02 0.5
+  appearance GalvanizedMetal {
+  }
+}
+SolidBox {
+  translation 1.77 -0.11 0.375
+  rotation 0 0 1 3.1415919999999997
+  name "box(10)"
+  size 0.2 0.18 0.75
+  appearance CorrugatedMetal {
+    textureTransform TextureTransform {
+      scale 0.7 0.7
+    }
+  }
+}
+SolidBox {
+  translation 1.77 -2.28 0.375
+  rotation 0 0 1 3.1415919999999997
+  name "box(4)"
+  size 0.2 0.18 0.75
+  appearance CorrugatedMetal {
+    textureTransform TextureTransform {
+      scale 0.7 0.7
+    }
+  }
+}
+SolidBox {
+  translation 1.77 2.43 0.375
+  rotation 0 0 1 3.1415919999999997
+  name "box(11)"
+  size 0.2 0.18 0.75
+  appearance CorrugatedMetal {
+    textureTransform TextureTransform {
+      scale 0.7 0.7
+    }
+  }
+}
+FireExtinguisher {
+  translation -0.3989601611012305 -1.873813455880355 0.2979077723557277
+  rotation 0.019966447622498197 -0.9944979225842158 -0.10283590299607019 1.5851782278631168
+}
+UR3e {
+  translation -3.1771 -0.0806807 0.65
+  rotation 0 0 1 0.785398
+  controller "<none>"
+  supervisor TRUE
+  selfCollision FALSE
+  toolSlot [
+    Robotiq3fGripper {
+    }
+    DistanceSensor {
+      translation 0 0.1 0
+      rotation 0 0 1 1.570796
+    }
+  ]
+}
+UR5e {
+  translation 3.54 -0.0800086 0.2
+  rotation 5.67193e-08 2.39745e-09 -1 1.5708
+  controller "<none>"
+  supervisor TRUE
+  selfCollision FALSE
+  toolSlot [
+    Robotiq3fGripper {
+    }
+    DistanceSensor {
+      translation 2.61435e-08 0.18 0
+      rotation 0 0 1 1.570796
+    }
+  ]
+}
+DEF UR10e UR10e {
+  translation 0.69 0.250008 1.35
+  rotation 1.98077e-08 -4.9631e-07 -1 1.5708
+  controller "ure_controller"
+  supervisor TRUE
+  toolSlot [
+    DEF EEF Robotiq3fGripper {
+    }
+    DistanceSensor {
+      translation 0 0.1 0
+      rotation 0 0 1 1.570796
+    }
+  ]
+}
+ConveyorBelt {
+  hidden translation_1 -8.881784197001252e-16 4.440892098500626e-16 0.4499689636796851
+  hidden rotation_1 0.2785712475931438 0.960415566312 0 1.0475693533175559e-25
+  translation 3.18 -1.05 0
+  rotation 0 0 1 3.141592
+  size 8 0.7 0.6
+  appearance CorrugatedMetal {
+    textureTransform TextureTransform {
+      scale 6 3.1
+    }
+  }
+  borderHeight 0
+  speed 0.2
+}
+ConveyorBelt {
+  hidden translation_1 -6.597300665989181e-05 0.00023425989889758192 0.1122617854787421
+  hidden rotation_1 -0.003013614804180941 0.5080864852286848 0.861300784658747 0.0008976477696535799
+  translation 1.77 2.55 0.75
+  rotation 1.91795e-08 -1.30822e-14 1 -1.5707953071795862
+  name "conveyor belt(2)"
+  size 10 0.15 0.15
+  appearance CorrugatedMetal {
+    textureTransform TextureTransform {
+      scale 6 3.1
+    }
+  }
+  borderHeight 0
+  speed 0.2
+}
+ConveyorBelt {
+  hidden translation_1 -0.0005982798426077407 8.481089954082144e-05 0.14937423354999704
+  hidden rotation_1 -0.024795318950956824 -0.999691532293565 -0.0014256292170673653 0.0006399353251887693
+  translation 0.17 -1.86 0
+  rotation 0 1 0 0
+  name "conveyor belt(1)"
+  size 13 0.6 0.2
+  appearance CorrugatedMetal {
+    textureTransform TextureTransform {
+      scale 6 3.1
+    }
+  }
+  borderHeight 0
+  speed 0.062
+  acceleration 0.012
+  timer 90
+}
+PlasticCrate {
+  translation 6.294034910319568 0.377646478455236 0.2249640371175186
+  rotation 0.999998691770396 0.0011311390535644888 0.0011562793513113618 1.5707794888068813
+  size 0.6 0.45 0.4
+  mass 1
+}
+PlasticCrate {
+  translation -1.356562677605771 0.8319959032542128 0.09997547500000004
+  rotation 0.9996877527218112 0.02498793825057996 6.31562703782233e-18 3.141592653589793
+  name "plastic crate(1)"
+  size 0.4 0.56 0.1
+  mass 1
+}
+PlasticCrate {
+  translation 5.04302273338496 0.3672689601611677 0.2249763083474678
+  rotation 0.99995891338241 0.006409835537424026 0.006409801514326226 1.5708427222223913
+  name "plastic crate(2)"
+  size 0.6 0.45 0.4
+  mass 1
+}
+PlasticCrate {
+  translation 4.470288283854604 0.3059589375277003 0.22497630834746782
+  rotation 0.9246466335453161 -0.26928551101032644 -0.2692840816558254 1.6490652315699013
+  name "plastic crate(3)"
+  size 0.6 0.45 0.4
+  mass 1
+}
+PlasticCrate {
+  translation 4.868904732522408 0.7310193081766079 -9.809999999998986e-05
+  rotation -1.7600055406898773e-17 3.675957121623915e-17 1 0.013403790925111615
+  name "plastic crate(4)"
+  size 0.5 0.6 0.1
+  mass 1
+}
+WoodenBox {
+  translation -0.4 1.36 0.43
+  size 0.7 0.6 0.6
+}
+WoodenBox {
+  translation 1 0.75 0.09
+  name "wooden box(1)"
+  size 0.8 0.3 0.5
+}
+Can {
+  translation 7.037867562061986 -0.6047588516278143 0.031681330000000014
+  rotation 0.29498197910864127 0.6843248974652927 -0.6668471089464703 -2.4993925969127746
+  name "can(14)"
+}
+Can {
+  translation 2.5347363582620765 2.647158833412513 -3.4334999999954866e-05
+  rotation 0.4237430647117037 0.6401769721078551 0.6407926805851885 2.341561803421476
+  name "can(15)"
+}
+Can {
+  hidden linearVelocity_0 0.01650491094731463 0.008868479481776407 -3.534652774009206e-16
+  hidden angularVelocity_0 -0.2793221884024065 0.5198397148760511 5.021748486361166e-15
+  translation 824.9585535060793 401.8692383763826 0.031681330000000014
+  rotation 0.5756850842864939 0.7292274453455172 -0.369883788080666 1.7299664612138546
+  name "can(17)"
+}
+Can {
+  translation 0.5466812319915514 1.803567844429705 0.061065665000000005
+  rotation 0.8696060530930931 -0.49374620243993006 -5.269832042985863e-19 3.141592653589793
+  name "can(18)"
+}
+Can {
+  hidden linearVelocity_0 -0.308286863282292 0.0007232410221042714 -1.5162338282945345e-16
+  hidden angularVelocity_0 -0.022779244790685504 -9.709822465584 2.0840425976087853e-11
+  translation -12697.572717920824 28.854727156403385 0.031681329999999945
+  rotation 0.6795221471329785 -0.5195696007283228 0.5179740162930935 1.9462287655377837
+  name "can(19)"
+}
+Can {
+  translation 6.048639016535813 0.31704965745648994 0.07680193793252107
+  rotation -0.4710335155071272 0.8821153109131623 -7.430727984650871e-05 -3.1413345256481087
+  name "can(13)"
+}
+DEF can(4) Can {
+  translation 1.769964624418358 -2.242134839490908 0.9586680241013698
+  rotation -7.331093444274242e-05 -0.00011248318011618847 0.9999999909865205 3.1063629545397133
+  name "can(4)"
+}
+DEF can(1) Can {
+  translation 1.775688266761006 0.7718524482374759 0.9601976623483505
+  rotation -0.02751348614845211 -0.0024828972159618512 0.9996183488218761 0.19983533274583284
+  name "can(1)"
+}
+DEF can(5) Can {
+  translation 1.833765839536192 -2.2240684172780987 0.9605937074536034
+  rotation -0.02591665334927966 -0.0751085969816082 0.9968385153768023 0.6325845881180253
+  name "can(5)"
+}
+DEF can(2) Can {
+  translation 1.8133725288557234 -2.2883377806901057 0.9587041099192503
+  rotation 0.0001484711186390935 0.001278829264600003 0.9999991712756761 1.6461483140299193
+  name "can(2)"
+}
+DEF can(6) Can {
+  translation 1.7069748453675948 -2.221154599434223 0.9605494711818108
+  rotation 0.016883239211081598 0.2539806461862244 0.9670619357603573 0.20344579138682975
+  name "can(6)"
+}
+DEF can(3) Can {
+  translation 1.726602437518579 -2.288346803889241 0.9587138222047166
+  rotation 4.510606554850166e-05 -0.002025121151142388 -0.9999979484227786 1.2308480186599704
+  name "can(3)"
+}
+Can {
+  hidden linearVelocity_0 0.0020471704541695623 -0.004458795470356588 3.46014759349086e-16
+  hidden angularVelocity_0 0.14043450300335686 0.06447780958014354 6.020023905845421e-17
+  translation 4.139230546123602 -0.6077849622172071 0.03168132999999999
+  rotation 0.7091315264580157 -0.5785053250492602 0.4030683156401335 -1.7660125167745786
+  name "can(7)"
+}
+Can {
+  hidden linearVelocity_0 -0.006238257779803141 -0.0003150347373220554 3.477198967696734e-16
+  hidden angularVelocity_0 0.009922353931403304 -0.19648055999379974 -3.333622823681264e-16
+  translation -258.2189304981547 -13.299599857557425 0.03168132999999999
+  rotation 0.3357605378346986 -0.6579602080617875 -0.6740572867644437 -2.554739706354477
+  name "can(8)"
+}
+DEF OBSTACLE3 Obstacle {
+  translation 1.15 0.71 0.325
+  name "obstacle(3)"
+}
