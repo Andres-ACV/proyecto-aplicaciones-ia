@@ -21,10 +21,6 @@ POSICION_RETROCESO = [2.1167, 1.5003, 1.8086, 1.3, 1.75, 0.0]
 CAN_DEF = "can(1)"
 CONVEYOR_POS = [1.7698, 1.7250, 0.9608]
 
-MAX_WAIT_STEPS = 500       # Máximo de pasos esperando la lata (~16 segundos)
-MAX_INTENTOS = 200         # Máximo de intentos por episodio antes de continuar
-
-
 class QNetwork(nn.Module):
     def __init__(self, input_dim, output_dim):
         super(QNetwork, self).__init__()
@@ -36,38 +32,23 @@ class QNetwork(nn.Module):
     def forward(self, x):
         return self.fc(x)
 
-
-def safe_step(robot, steps=1):
-    """Ejecuta robot.step() verificando el valor de retorno. Devuelve False si la simulación terminó."""
-    for _ in range(steps):
-        if robot.step(TIME_STEP) == -1:
-            return False
-    return True
-
-
 def mover_a_joints(motors, posiciones, robot, pasos=20):
     for m, pos in zip(motors, posiciones):
         m.setPosition(pos)
-    if not safe_step(robot, pasos):
-        return False
-    return True
-
+    for _ in range(pasos):
+        robot.step(TIME_STEP)
 
 def esperar(robot, segundos=1.0):
-    return safe_step(robot, int(segundos * 1000 / TIME_STEP))
-
+    for _ in range(int(segundos * 1000 / TIME_STEP)):
+        robot.step(TIME_STEP)
 
 def colocar_lata_en_x(motors, x_target, robot):
     joint_pos = X_JOINT_POSITIONS.get(round(x_target, 2))
     if joint_pos:
-        if not mover_a_joints(motors, joint_pos, robot):
-            return False
-        if not esperar(robot, 1.5):
-            return False
+        mover_a_joints(motors, joint_pos, robot)
+        esperar(robot, 1.5)
     else:
         print(f"❗ No hay posición calibrada para X={x_target:.2f}")
-    return True
-
 
 def teletransportar_lata(can_node, conveyor_pos, robot):
     if can_node is None:
@@ -78,7 +59,6 @@ def teletransportar_lata(can_node, conveyor_pos, robot):
     robot.step(TIME_STEP)
     can_node.resetPhysics()
 
-
 def choose_action(q_net, state):
     if random.random() < EPSILON:
         print("🔍 Acción elegida por exploración")
@@ -86,7 +66,6 @@ def choose_action(q_net, state):
     with torch.no_grad():
         print("🧠 Acción elegida por política (explotación)")
         return q_net(state).argmax().item()
-
 
 def main():
     robot = Supervisor()
@@ -154,9 +133,6 @@ def main():
     obstacle_field = obstacle_node.getField("translation")
 
     can_node = robot.getFromDef(CAN_DEF)
-    if can_node is None:
-        print(f"❌ Nodo '{CAN_DEF}' no encontrado. Verifica el DEF en el mundo.")
-        return
 
     # 👉 Obstáculo fijo durante todos los episodios
     x_real = random.choice(X_POSIBLES)
@@ -176,35 +152,22 @@ def main():
             print("✅ Resultados guardados en 'resultados.csv'")
             break
 
-        if not mover_a_joints(motors, POSICION_HOME, robot):
-            break
+        mover_a_joints(motors, POSICION_HOME, robot)
         for m in hand_motors:
             m.setPosition(m.getMinPosition())
-        if not safe_step(robot, 8):
-            break
+        for _ in range(8): robot.step(TIME_STEP)
 
         print("⌛ Esperando lata...")
-        wait_count = 0
         while ds.getValue() > 500:
-            if robot.step(TIME_STEP) == -1:
-                return
-            wait_count += 1
-            if wait_count >= MAX_WAIT_STEPS:
-                print("⚠️ Timeout esperando lata, reposicionando...")
-                teletransportar_lata(can_node, CONVEYOR_POS, robot)
-                wait_count = 0
-        if not safe_step(robot, 14):
-            break
+            robot.step(TIME_STEP)
+        for _ in range(14): robot.step(TIME_STEP)
 
         for m in hand_motors:
             m.setPosition(0.85)
-        if not safe_step(robot, 28):
-            break
+        for _ in range(28): robot.step(TIME_STEP)
 
-        if not mover_a_joints(motors, POSICION_PICK, robot):
-            break
-        if not mover_a_joints(motors, POSICION_LIFT, robot):
-            break
+        mover_a_joints(motors, POSICION_PICK, robot)
+        mover_a_joints(motors, POSICION_LIFT, robot)
 
         correcto = False
         start_time = time.time()
@@ -212,21 +175,10 @@ def main():
 
         while not correcto:
             intentos += 1
-
-            if intentos > MAX_INTENTOS:
-                print(f"⚠️ Se alcanzó el límite de {MAX_INTENTOS} intentos. Pasando al siguiente episodio.")
-                # Registrar episodio fallido
-                resultados.append([
-                    episode, x_real, "N/A", "N/A", "N/A",
-                    "N/A", -1.0, "N/A", time.time() - start_time, intentos
-                ])
-                break
-
             state = torch.tensor([[0.0]])
             action = choose_action(q_net, state)
             x_target = X_POSIBLES[action]
-            if not colocar_lata_en_x(motors, x_target, robot):
-                return
+            colocar_lata_en_x(motors, x_target, robot)
 
             error = abs(x_real - x_target)
             reward = 1.0 if error < 0.01 else -1.0
@@ -257,21 +209,16 @@ def main():
             if reward > 0.0:
                 correcto = True
                 motors[5].setPosition(0.0)
-                if not safe_step(robot, 8):
-                    return
+                for _ in range(8): robot.step(TIME_STEP)
 
                 for m in hand_motors:
                     m.setPosition(m.getMinPosition())
-                if not esperar(robot, 1.5):
-                    return
+                esperar(robot, 1.5)
 
                 teletransportar_lata(can_node, CONVEYOR_POS, robot)
-                if not mover_a_joints(motors, POSICION_RETROCESO, robot):
-                    return
-                if not mover_a_joints(motors, POSICION_LIFT, robot):
-                    return
-                if not mover_a_joints(motors, POSICION_PICK, robot):
-                    return
+                mover_a_joints(motors, POSICION_RETROCESO, robot)
+                mover_a_joints(motors, POSICION_LIFT, robot)
+                mover_a_joints(motors, POSICION_PICK, robot)
 
                 tiempo_total = time.time() - start_time
                 print(f"⏱️ Tiempo en episodio: {tiempo_total:.2f} segundos")
@@ -283,8 +230,7 @@ def main():
                 ])
             else:
                 print("❌ Posición incorrecta, reintentando...\n")
-                if not esperar(robot, 1.0):
-                    return
+                esperar(robot, 1.0)
 
         episode += 1
 
